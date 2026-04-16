@@ -1,0 +1,2 @@
+#seconday color --> #fe4e00
+#primary color --> #000000

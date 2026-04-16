@@ -90,7 +90,9 @@
   box-sizing: border-box;
 }
 
-html {
+
+html, body {
+  scroll-behavior: smooth;
   background:
     radial-gradient(circle at top, rgba(254, 78, 0, 0.2), transparent 28%),
     linear-gradient(180deg, #090909 0%, #000000 100%);

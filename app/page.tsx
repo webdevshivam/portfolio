@@ -133,32 +133,53 @@ const aboutCards = [
 const skillGroups = [
   {
     title: "Programming Languages",
-    caption: "Core coding languages across problem-solving, web, and backend work.",
-    items: ["C", "C++", "Java (Basic)", "Python", "JavaScript", "PHP", "Linux (Basic)"],
+    caption:
+      "Core coding languages across problem-solving, web, and backend work.",
+    items: [
+      "C",
+      "C++",
+      "Java (Basic)",
+      "Python",
+      "JavaScript",
+      "PHP",
+      "Linux (Basic)",
+    ],
   },
   {
     title: "Frontend Technologies",
-    caption: "Interfaces focused on responsiveness, speed, and practical UI structure.",
+    caption:
+      "Interfaces focused on responsiveness, speed, and practical UI structure.",
     items: ["HTML", "CSS", "Bootstrap", "React.js", "Tailwind CSS"],
   },
   {
     title: "Backend Technologies",
-    caption: "Server-side development for apps, APIs, and MVC-based project structure.",
+    caption:
+      "Server-side development for apps, APIs, and MVC-based project structure.",
     items: ["Node.js", "Express.js", "PHP (CodeIgniter)"],
   },
   {
     title: "Databases",
-    caption: "Data modeling and storage across relational and document systems.",
+    caption:
+      "Data modeling and storage across relational and document systems.",
     items: ["MySQL", "MongoDB"],
   },
   {
     title: "Tools & Platforms",
-    caption: "Daily tools I use for building, shipping, designing, and collaborating.",
-    items: ["Git", "GitHub", "VS Code", "Chrome Extensions API", "Netlify", "Canva"],
+    caption:
+      "Daily tools I use for building, shipping, designing, and collaborating.",
+    items: [
+      "Git",
+      "GitHub",
+      "VS Code",
+      "Chrome Extensions API",
+      "Netlify",
+      "Canva",
+    ],
   },
   {
     title: "Concepts",
-    caption: "Engineering fundamentals that shape how I structure and ship products.",
+    caption:
+      "Engineering fundamentals that shape how I structure and ship products.",
     items: [
       "Object-Oriented Programming (OOPs)",
       "Data Structures & Algorithms",
@@ -726,7 +747,8 @@ export default function Home() {
                       Skills Snapshot
                     </p>
                     <h2 className="mt-3 text-[1.9rem] font-black leading-[0.98] tracking-[-0.08em] text-white sm:text-[2.8rem]">
-                      A practical stack built through real projects and consistent problem solving
+                      A practical stack built through real projects and
+                      consistent problem solving
                     </h2>
                   </div>
 
@@ -738,7 +760,8 @@ export default function Home() {
                       Frontend + Full Stack Foundations
                     </p>
                     <p className="mt-2 text-sm leading-6 text-white/58">
-                      React-driven UI work, backend fundamentals, and structured DSA practice that improves implementation quality.
+                      React-driven UI work, backend fundamentals, and structured
+                      DSA practice that improves implementation quality.
                     </p>
                   </div>
                 </div>
@@ -995,12 +1018,15 @@ export default function Home() {
               Experience
             </p>
             <h2 className="mt-3 text-[2rem] font-black leading-[0.98] tracking-[-0.08em] text-white sm:text-[3rem]">
-              A horizontal timeline of the work that shaped my full stack journey
+              A horizontal timeline of the work that shaped my full stack
+              journey
             </h2>
           </div>
 
           <p className="max-w-[360px] text-sm leading-7 text-white/58 lg:text-right">
-            Prioritizing freelance delivery first, followed by internship experience across backend systems, APIs, and production-ready web platforms.
+            Prioritizing freelance delivery first, followed by internship
+            experience across backend systems, APIs, and production-ready web
+            platforms.
           </p>
         </div>
 
@@ -1035,7 +1061,9 @@ export default function Home() {
                 </div>
 
                 <div className="mt-7 overflow-hidden rounded-[28px] border border-white/10 bg-[#0b0b10]/92 shadow-[0_24px_70px_rgba(0,0,0,0.24)]">
-                  <div className={`relative p-5 sm:p-6 ${index === 0 ? "lg:min-h-[360px]" : "lg:min-h-[340px]"}`}>
+                  <div
+                    className={`relative p-5 sm:p-6 ${index === 0 ? "lg:min-h-[360px]" : "lg:min-h-[340px]"}`}
+                  >
                     <div
                       className={`absolute inset-0 bg-gradient-to-br ${item.accent} opacity-100`}
                     />
@@ -1112,10 +1140,14 @@ export default function Home() {
                 Let&apos;s build something meaningful together
               </h2>
               <p className="mt-4 max-w-xl text-base leading-7 text-white/66">
-                I&apos;m always open to freelance work, internships, collaborations, and conversations around full stack development, modern frontend experiences, and backend systems.
+                I&apos;m always open to freelance work, internships,
+                collaborations, and conversations around full stack development,
+                modern frontend experiences, and backend systems.
               </p>
               <p className="mt-6 max-w-xl text-[1.02rem] leading-7 text-[#ffd9c7]">
-                Great products are remembered not only for how they work, but for how they make people feel. I want to build work that is reliable, human, and worth remembering.
+                Great products are remembered not only for how they work, but
+                for how they make people feel. I want to build work that is
+                reliable, human, and worth remembering.
               </p>
             </div>
 
@@ -1421,7 +1453,18 @@ function SiteHeader({
                 <motion.a
                   key={item.label}
                   href={item.href}
-                  onClick={closeMenu}
+                  onClick={(e) => {
+                    e.preventDefault();
+                    closeMenu();
+                    setTimeout(() => {
+                      const el = document.querySelector(item.href);
+                      if (el) {
+                        el.scrollIntoView({ behavior: "smooth" });
+                      } else {
+                        window.location.hash = item.href;
+                      }
+                    }, 250);
+                  }}
                   initial={{ opacity: 0, x: -10 }}
                   animate={{ opacity: 1, x: 0 }}
                   exit={{ opacity: 0, x: -10 }}
